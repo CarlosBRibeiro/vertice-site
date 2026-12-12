@@ -66,12 +66,12 @@
     $('#roi-val').textContent = brl.format(v);
     $('#roi-yr').textContent = brl.format(v * 12);
     var vr = Math.round(vendas);
-    $('#roi-sales').textContent = vr < 1 ? 'menos de 1 venda' : (vr === 1 ? '1 venda' : num.format(vr) + ' vendas');
+    $('#roi-sales').textContent = vr < 1 ? 'menos de 1 venda' : (vr === 1 ? '1\u00a0venda' : num.format(vr) + '\u00a0vendas');
     var sel = planos.filter(function (p) { return p.checked; })[0] || planos[0];
     var preco = +sel.value, nome = sel.getAttribute('data-name');
     var n = Math.max(1, Math.ceil(preco / T));
-    $('#roi-pay').textContent = (n === 1 ? '1 venda' : n + ' vendas') + ' de ' + brl.format(T) + ' por mês ' + (n === 1 ? 'cobre' : 'cobrem') +
-      ' a mensalidade ' + (nome === 'Secretária IA' ? 'da ' : 'do ') + nome + ' (' + brl.format(preco) + ').';
+    $('#roi-pay').textContent = (n === 1 ? '1\u00a0venda' : n + '\u00a0vendas') + ' de ' + brl.format(T) + ' por\u00a0mês ' + (n === 1 ? 'cobre' : 'cobrem') +
+      ' a\u00a0mensalidade ' + (nome === 'Secretária IA' ? 'da\u00a0' : 'do\u00a0') + nome.replace(' ', '\u00a0') + ' (' + brl.format(preco) + ').';
     Object.keys(r).forEach(function (k) {
       var el = r[k], p = (el.value - el.min) / (el.max - el.min) * 100;
       el.style.setProperty('--p', p + '%');
@@ -135,7 +135,7 @@
   function mkMsg(m) {
     var d = document.createElement('div');
     d.className = 'msg ' + m[0];
-    var t = document.createElement('span'); t.textContent = m[1];
+    var t = document.createElement('span'); t.textContent = m[1].replace(/(^|[\s(])(a|o|e|é|à|de|da|do|na|no|em|um|se|ao|as|os|só|ou) (?=\S)/gi, '$1$2\u00a0').replace(/(^|[\s(])(a|o|e|é|à|de|da|do|na|no|em|um|se|ao|as|os|só|ou) (?=\S)/gi, '$1$2\u00a0');
     if (/^(Áudio|Foto)/.test(m[1])) t.className = 'media';
     d.appendChild(t);
     return d;
