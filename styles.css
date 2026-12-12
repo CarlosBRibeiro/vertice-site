@@ -313,3 +313,4 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   html:not(.movimento) *,html:not(.movimento) *::before,html:not(.movimento) *::after{animation:none!important;transition-duration:.01ms!important}
   html.js:not(.movimento) .reveal{opacity:1;transform:none}
 }
+.conds li.cond-larga{grid-column:1/-1}
