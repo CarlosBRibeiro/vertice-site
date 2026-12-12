@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://carlosbribeiro.github.io/vertice-site/sitemap.xml
