@@ -111,6 +111,14 @@
       ['in', '10h30', '23:03'],
       ['out', 'Agendado: sábado, 10h30, limpeza de pele. Na sexta eu te mando um lembrete para confirmar.', '23:04']
     ]},
+    clinica: { name: 'Clínica médica', av: 'C', msgs: [
+      ['in', 'Boa noite! Vocês têm cardiologista? Quanto é a consulta particular?', '21:38'],
+      ['out', 'Boa noite! Temos sim. A consulta particular com o cardiologista é R$ 350. Quer que eu veja um horário?', '21:38'],
+      ['in', 'Quero. Pode ser essa semana?', '21:39'],
+      ['out', 'Tenho quinta às 14h ou sexta às 8h30. Qual fica melhor?', '21:39'],
+      ['in', 'Sexta 8h30', '21:40'],
+      ['out', 'Consulta marcada: sexta, 8h30, com o cardiologista. Te mando o endereço agora e, na quinta, um lembrete para confirmar.', '21:40']
+    ]},
     escola: { name: 'Escola de inglês', av: 'I', msgs: [
       ['in', 'Vocês têm inglês para adulto à noite?', '20:31'],
       ['out', 'Temos sim! Turmas às terças e quintas, às 19h. Você já estudou inglês ou vai começar do zero?', '20:31'],
