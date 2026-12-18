@@ -11,7 +11,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=37">
+<link rel="stylesheet" href="../styles.css?v=38">
 </head>
 <body class="pg-agendar pg-contratar">
 <a class="skip" href="#form-contratar">Pular para o formulário</a>
@@ -37,14 +37,34 @@
         <div class="prods">
           <label class="prod"><input type="checkbox" name="produto" value="secretaria_ia"><span><b>Secretária IA</b><em>R$&nbsp;1.500/mês</em><small>Para quem vive de&nbsp;agenda. Teste 15&nbsp;dias. Só&nbsp;paga se&nbsp;gostar.</small></span></label>
           <label class="prod"><input type="checkbox" name="produto" value="vendedor_ia"><span><b>Vendedor IA</b><em>R$&nbsp;3.000/mês</em><small>Para quem vende produto. Teste 15&nbsp;dias. Só&nbsp;paga se&nbsp;gostar.</small></span></label>
-          <label class="prod"><input type="checkbox" name="produto" value="site"><span><b>Site</b><em>R$&nbsp;1.500 <i>pagamento único</i></em><small>Metade para começar, metade na&nbsp;entrega.</small></span></label>
-          <label class="prod"><input type="checkbox" name="produto" value="identidade_visual"><span><b>Identidade visual</b><em>R$&nbsp;1.500 <i>pagamento único</i></em><small>Metade para começar, metade na&nbsp;entrega.</small></span></label>
-          <label class="prod"><input type="checkbox" name="produto" value="me_acha_no_google"><span><b>Me Acha no&nbsp;Google</b><em>R$&nbsp;1.000 <i>pagamento único</i></em><small>Metade para começar, metade na&nbsp;entrega.</small></span></label>
+          <label class="prod"><input type="checkbox" name="produto" value="site"><span><b>Site</b><em>R$&nbsp;1.500 <i>pagamento único</i></em><small>No&nbsp;Pix, metade para começar e&nbsp;metade na&nbsp;entrega. No&nbsp;cartão, em&nbsp;até 6x sem&nbsp;juros.</small></span></label>
+          <label class="prod"><input type="checkbox" name="produto" value="identidade_visual"><span><b>Identidade visual</b><em>R$&nbsp;1.500 <i>pagamento único</i></em><small>No&nbsp;Pix, metade para começar e&nbsp;metade na&nbsp;entrega. No&nbsp;cartão, em&nbsp;até 6x sem&nbsp;juros.</small></span></label>
+          <label class="prod"><input type="checkbox" name="produto" value="me_acha_no_google"><span><b>Me Acha no&nbsp;Google</b><em>R$&nbsp;1.000 <i>pagamento único</i></em><small>No&nbsp;Pix, metade para começar e&nbsp;metade na&nbsp;entrega. No&nbsp;cartão, em&nbsp;até 6x sem&nbsp;juros.</small></span></label>
           <label class="prod prod-dest"><input type="checkbox" name="produto" value="empresa_completa"><span><b>Empresa Completa</b><em>R$&nbsp;2.800 <i>+ a&nbsp;mensalidade da&nbsp;IA</i></em><small>Identidade visual, site e&nbsp;Me&nbsp;Acha no&nbsp;Google, mais a&nbsp;Secretária&nbsp;IA ou&nbsp;o&nbsp;Vendedor&nbsp;IA.</small></span></label>
         </div>
         <p class="ct-nota" id="nota-pacote" hidden>A&nbsp;Empresa Completa já inclui site, identidade visual e&nbsp;Me&nbsp;Acha no&nbsp;Google. Marque também a&nbsp;IA: Secretária&nbsp;IA ou&nbsp;Vendedor&nbsp;IA.</p>
         <p class="ag-erro" id="e-produto" hidden>Marque pelo menos uma&nbsp;solução.</p>
         <p class="ag-erro" id="e-pacote" hidden>Na Empresa Completa, marque também a&nbsp;Secretária&nbsp;IA ou&nbsp;o&nbsp;Vendedor&nbsp;IA.</p>
+      </fieldset>
+
+      <!-- 1b. Forma de pagamento: só para pagamento único (Carlos 18/12, "1a"). Mensalidade nunca parcela. -->
+      <fieldset class="ag-campo" id="bloco-pagamento" aria-describedby="e-pagamento" hidden>
+        <legend class="ag-q">Como prefere pagar? <span class="ag-dica">Vale para site, identidade visual, Me&nbsp;Acha no&nbsp;Google e&nbsp;Empresa Completa.</span></legend>
+        <div class="prods prods-2">
+          <label class="prod"><input type="radio" name="forma_pagamento" value="pix"><span><b>Pix</b><small>Metade para começar e&nbsp;metade na&nbsp;entrega.</small></span></label>
+          <label class="prod"><input type="radio" name="forma_pagamento" value="cartao"><span><b>Cartão em&nbsp;até 6x sem&nbsp;juros</b><small>O&nbsp;valor todo no&nbsp;cartão, em&nbsp;até 6&nbsp;parcelas.</small></span></label>
+        </div>
+        <p class="ag-erro" id="e-pagamento" hidden>Escolha Pix ou&nbsp;cartão.</p>
+      </fieldset>
+
+      <!-- 1c. Mensalidades opcionais -->
+      <fieldset class="ag-campo" id="bloco-mensal" hidden>
+        <legend class="ag-q">Mensalidades opcionais <span class="ag-dica">Pode deixar para depois. Mensalidade não&nbsp;parcela.</span></legend>
+        <div class="prods prods-2">
+          <label class="prod" id="op-manutencao"><input type="checkbox" name="mensalidade" value="manutencao-site"><span><b>Manutenção do&nbsp;site</b><em>R$&nbsp;500/mês</em></span></label>
+          <label class="prod" id="op-google"><input type="checkbox" name="mensalidade" value="google-em-dia"><span><b>Google em&nbsp;dia</b><em>R$&nbsp;300/mês</em><small>O&nbsp;seu perfil no&nbsp;Google não fica parado. Qualquer pessoa pode sugerir mudança no&nbsp;seu telefone, horário ou&nbsp;endereço, e&nbsp;às&nbsp;vezes o&nbsp;Google aceita sozinho. Avaliação sem resposta derruba a&nbsp;sua posição. Post e&nbsp;foto novos ajudam você a&nbsp;aparecer. Todo mês você recebe um&nbsp;relatório com quantas pessoas viram a&nbsp;sua empresa, ligaram e&nbsp;pediram&nbsp;rota.</small></span></label>
+        </div>
+        <p class="ct-nota" id="nota-combo" hidden>Juntos, a&nbsp;manutenção do&nbsp;site e&nbsp;o&nbsp;Google em&nbsp;dia saem por R$&nbsp;650/mês em&nbsp;vez de&nbsp;R$&nbsp;800.</p>
       </fieldset>
 
       <!-- 2. Empresa -->
@@ -205,7 +225,25 @@
     return Array.prototype.map.call(f.querySelectorAll('input[name="produto"]:checked'), function (c) { return c.value; });
   }
   function marca(v, on) { var c = f.querySelector('input[name="produto"][value="' + v + '"]'); if (c) c.checked = on; }
-  function ajustaPacote() { notaPacote.hidden = produtos().indexOf('empresa_completa') < 0; }
+  function ajustaPacote() { notaPacote.hidden = produtos().indexOf('empresa_completa') < 0; ajustaPagamento(); }
+  var COM_ENTRADA = ['site', 'identidade_visual', 'me_acha_no_google', 'empresa_completa'];
+  var blocoPag = document.getElementById('bloco-pagamento');
+  var blocoMensal = document.getElementById('bloco-mensal');
+  function tem(v) { return produtos().indexOf(v) >= 0; }
+  function ajustaPagamento() {
+    blocoPag.hidden = !produtos().some(function (x) { return COM_ENTRADA.indexOf(x) >= 0; });
+    var comSite = tem('site') || tem('empresa_completa');
+    var comGoogle = tem('me_acha_no_google') || tem('empresa_completa');
+    document.getElementById('op-manutencao').hidden = !comSite;
+    document.getElementById('op-google').hidden = !comGoogle;
+    if (!comSite) f.querySelector('input[value="manutencao-site"]').checked = false;
+    if (!comGoogle) f.querySelector('input[value="google-em-dia"]').checked = false;
+    blocoMensal.hidden = !comSite && !comGoogle;
+    document.getElementById('nota-combo').hidden = mensalidades().length < 2;
+  }
+  function mensalidades() {
+    return Array.prototype.map.call(f.querySelectorAll('input[name="mensalidade"]:checked'), function (c) { return c.value; });
+  }
   ajustaPacote();
 
   f.addEventListener('change', function (e) {
@@ -219,6 +257,8 @@
       if (['site', 'identidade_visual', 'me_acha_no_google'].indexOf(t.value) >= 0) marca('empresa_completa', false);
     }
     if (t.name === 'produto') { ajustaPacote(); limpaErro('pacote'); }
+    if (t.name === 'mensalidade') ajustaPagamento();
+    if (t.name === 'forma_pagamento') limpaErro('pagamento');
     if (t.name === 'segmento') {
       outro.hidden = t.value !== 'Outro';
       if (!outro.hidden) campoOutro.focus();
@@ -361,6 +401,7 @@
     var erros = [];
     if (!prods.length) erros.push('produto');
     else if (prods.indexOf('empresa_completa') >= 0 && prods.indexOf('secretaria_ia') < 0 && prods.indexOf('vendedor_ia') < 0) erros.push('pacote');
+    if (!blocoPag.hidden && !valor('forma_pagamento')) erros.push('pagamento');
     if (!valor('empresa')) erros.push('empresa');
     if (!seg || (seg === 'Outro' && !segOutro)) erros.push('segmento');
     if (!valor('cidade')) erros.push('cidade');
@@ -389,6 +430,8 @@
     fd.append('produto', slug(outros[0] || ias[0]));
     fd.append('plano_ia', ias.length ? slug(ias[0]) : '');
     fd.append('produtos', prods.map(slug).join(','));
+    fd.append('forma_pagamento', blocoPag.hidden ? '' : valor('forma_pagamento'));
+    fd.append('mensalidades', mensalidades().join(','));
     fd.append('empresa', valor('empresa'));
     fd.append('ramo', seg === 'Outro' ? ('Outro: ' + segOutro).slice(0, 80) : seg);
     fd.append('cidade', valor('cidade'));
@@ -425,15 +468,16 @@
       });
   });
 
-  var COM_ENTRADA = ['site', 'identidade_visual', 'me_acha_no_google', 'empresa_completa'];
+  var MSG_CARTAO = 'Você recebe no\u00a0WhatsApp o\u00a0link de\u00a0pagamento e\u00a0o\u00a0próximo\u00a0passo.';
   var MSG_ENTRADA = 'Você recebe no\u00a0WhatsApp o\u00a0link da\u00a0entrada e\u00a0o\u00a0próximo\u00a0passo.';
   var MSG_SO_IA = 'Em\u00a0até 1\u00a0dia útil você recebe no\u00a0WhatsApp o\u00a0próximo passo. Você testa por 15\u00a0dias e\u00a0só paga se\u00a0gostar.';
   function sucesso(prods, j) {
     var entrada = prods.some(function (x) { return COM_ENTRADA.indexOf(x) >= 0; });
-    document.getElementById('ct-ok-msg').textContent = entrada ? MSG_ENTRADA : MSG_SO_IA;
+    var cartao = valor('forma_pagamento') === 'cartao';
+    document.getElementById('ct-ok-msg').textContent = !entrada ? MSG_SO_IA : (cartao ? MSG_CARTAO : MSG_ENTRADA);
     var link = j && typeof j.link_entrada === 'string' && /^https:\/\//.test(j.link_entrada) ? j.link_entrada : '';
     var bt = document.getElementById('ct-entrada');
-    if (entrada && link) { bt.href = link; bt.hidden = false; }
+    if (entrada && link) { bt.href = link; bt.hidden = false; if (cartao) bt.textContent = 'Pagar'; }
     f.hidden = true;
     document.querySelector('.ag-sub').hidden = true;
     var ok = document.getElementById('ct-ok');
