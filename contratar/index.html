@@ -37,9 +37,9 @@
         <div class="prods">
           <label class="prod"><input type="checkbox" name="produto" value="secretaria_ia"><span><b>Secretária IA</b><em>R$&nbsp;1.500/mês</em><small>Para quem vive de&nbsp;agenda. Teste 15&nbsp;dias. Só&nbsp;paga se&nbsp;gostar.</small></span></label>
           <label class="prod"><input type="checkbox" name="produto" value="vendedor_ia"><span><b>Vendedor IA</b><em>R$&nbsp;3.000/mês</em><small>Para quem vende produto. Teste 15&nbsp;dias. Só&nbsp;paga se&nbsp;gostar.</small></span></label>
-          <label class="prod"><input type="checkbox" name="produto" value="site"><span><b>Site</b><em>R$&nbsp;1.500 <i>pagamento único</i></em><small>No&nbsp;Pix, metade para começar e&nbsp;metade na&nbsp;entrega. No&nbsp;cartão, o&nbsp;valor total na&nbsp;contratação, em&nbsp;até 6x sem&nbsp;juros.</small></span></label>
-          <label class="prod"><input type="checkbox" name="produto" value="identidade_visual"><span><b>Identidade visual</b><em>R$&nbsp;1.500 <i>pagamento único</i></em><small>No&nbsp;Pix, metade para começar e&nbsp;metade na&nbsp;entrega. No&nbsp;cartão, o&nbsp;valor total na&nbsp;contratação, em&nbsp;até 6x sem&nbsp;juros.</small></span></label>
-          <label class="prod"><input type="checkbox" name="produto" value="me_acha_no_google"><span><b>Me Acha no&nbsp;Google</b><em>R$&nbsp;1.000 <i>pagamento único</i></em><small>No&nbsp;Pix, metade para começar e&nbsp;metade na&nbsp;entrega. No&nbsp;cartão, o&nbsp;valor total na&nbsp;contratação, em&nbsp;até 6x sem&nbsp;juros.</small></span></label>
+          <label class="prod"><input type="checkbox" name="produto" value="site"><span><b>Site</b><em>R$&nbsp;1.500 <i>pagamento único</i></em><small>Você só&nbsp;paga quando aprovar: no&nbsp;Pix ou&nbsp;em&nbsp;até 6x sem&nbsp;juros no&nbsp;cartão.</small></span></label>
+          <label class="prod"><input type="checkbox" name="produto" value="identidade_visual"><span><b>Identidade visual</b><em>R$&nbsp;1.500 <i>pagamento único</i></em><small>Você só&nbsp;paga quando aprovar: no&nbsp;Pix ou&nbsp;em&nbsp;até 6x sem&nbsp;juros no&nbsp;cartão.</small></span></label>
+          <label class="prod"><input type="checkbox" name="produto" value="me_acha_no_google"><span><b>Me Acha no&nbsp;Google</b><em>R$&nbsp;1.000 <i>pagamento único</i></em><small>Você só&nbsp;paga quando o&nbsp;perfil estiver no&nbsp;ar e&nbsp;você aprovar: no&nbsp;Pix ou&nbsp;em&nbsp;até 6x sem&nbsp;juros no&nbsp;cartão.</small></span></label>
           <label class="prod prod-dest"><input type="checkbox" name="produto" value="empresa_completa"><span><b>Empresa Completa</b><em>R$&nbsp;2.800 <i>+ a&nbsp;mensalidade da&nbsp;IA</i></em><small>Identidade visual, site e&nbsp;Me&nbsp;Acha no&nbsp;Google, mais a&nbsp;Secretária&nbsp;IA ou&nbsp;o&nbsp;Vendedor&nbsp;IA.</small></span></label>
         </div>
         <p class="ct-nota" id="nota-pacote" hidden>A&nbsp;Empresa Completa já inclui site, identidade visual e&nbsp;Me&nbsp;Acha no&nbsp;Google. Marque também a&nbsp;IA: Secretária&nbsp;IA ou&nbsp;Vendedor&nbsp;IA.</p>
@@ -47,15 +47,14 @@
         <p class="ag-erro" id="e-pacote" hidden>Na Empresa Completa, marque também a&nbsp;Secretária&nbsp;IA ou&nbsp;o&nbsp;Vendedor&nbsp;IA.</p>
       </fieldset>
 
-      <!-- 1b. Forma de pagamento: só para pagamento único (Carlos 18/12, "1a"). Mensalidade nunca parcela. -->
-      <fieldset class="ag-campo" id="bloco-pagamento" aria-describedby="e-pagamento" hidden>
-        <legend class="ag-q">Como prefere pagar? <span class="ag-dica">Vale para site, identidade visual, Me&nbsp;Acha no&nbsp;Google e&nbsp;Empresa Completa.</span></legend>
+      <!-- 1b. Forma de pagamento: só para pagamento único; o cliente só paga quando aprovar (NUCLEO §7, 18/12). Opcional: pode decidir depois. Mensalidade nunca parcela. -->
+      <fieldset class="ag-campo" id="bloco-pagamento" hidden>
+        <legend class="ag-q">Como prefere pagar quando aprovar? <span class="ag-dica">Opcional. Pode decidir&nbsp;depois.</span></legend>
         <div class="prods prods-2">
-          <label class="prod"><input type="radio" name="forma_pagamento" value="pix"><span><b>Pix</b><small>Metade para começar e&nbsp;metade na&nbsp;entrega.</small></span></label>
-          <label class="prod"><input type="radio" name="forma_pagamento" value="cartao"><span><b>Cartão em&nbsp;até 6x sem&nbsp;juros</b><small>O&nbsp;valor total, passado uma&nbsp;vez na&nbsp;contratação.</small></span></label>
+          <label class="prod"><input type="radio" name="forma_pagamento" value="pix"><span><b>Pix</b><small>À&nbsp;vista, quando você&nbsp;aprovar.</small></span></label>
+          <label class="prod"><input type="radio" name="forma_pagamento" value="cartao"><span><b>Cartão em&nbsp;até 6x sem&nbsp;juros</b><small>Uma vez só, quando você&nbsp;aprovar.</small></span></label>
         </div>
-        <p class="ct-nota ct-devolucao">Se&nbsp;você não aprovar a&nbsp;entrega, devolvemos o&nbsp;valor pago (estorno no&nbsp;cartão ou&nbsp;Pix de&nbsp;volta). Os&nbsp;arquivos finais só&nbsp;saem com&nbsp;a&nbsp;aprovação.</p>
-        <p class="ag-erro" id="e-pagamento" hidden>Escolha Pix ou&nbsp;cartão.</p>
+        <p class="ct-nota ct-aprovar">Você só&nbsp;paga quando aprovar. A&nbsp;gente cria, você&nbsp;vê, pede ajustes e&nbsp;só&nbsp;paga quando gostar. IA&nbsp;com&nbsp;15&nbsp;dias de&nbsp;teste&nbsp;grátis.</p>
       </fieldset>
 
       <!-- 1c. Mensalidades opcionais -->
@@ -185,10 +184,7 @@
     <div class="ct-ok" id="ct-ok" tabindex="-1" hidden>
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2>Recebemos.</h2>
-      <!-- texto trocado pelo JS: com site, identidade, Google ou Empresa Completa há entrada de 50% (Carlos 18/12, "2a"); só IA, nada antes do teste -->
-      <p id="ct-ok-msg">Em&nbsp;até 1&nbsp;dia útil você recebe no&nbsp;WhatsApp o&nbsp;próximo&nbsp;passo.</p>
-      <!-- link da entrada (Asaas): aparece quando o n8n devolver {"link_entrada":"https://..."} -->
-      <a class="btn btn-primary" id="ct-entrada" href="#" target="_blank" rel="noopener" hidden>Pagar a&nbsp;entrada</a>
+      <p id="ct-ok-msg">Você recebe no&nbsp;WhatsApp o&nbsp;próximo&nbsp;passo. Só&nbsp;paga quando&nbsp;aprovar.</p>
       <a class="btn btn-dark" href="../index.html">Voltar ao site</a>
     </div>
   </div>
@@ -259,7 +255,6 @@
     }
     if (t.name === 'produto') { ajustaPacote(); limpaErro('pacote'); }
     if (t.name === 'mensalidade') ajustaPagamento();
-    if (t.name === 'forma_pagamento') limpaErro('pagamento');
     if (t.name === 'segmento') {
       outro.hidden = t.value !== 'Outro';
       if (!outro.hidden) campoOutro.focus();
@@ -402,7 +397,6 @@
     var erros = [];
     if (!prods.length) erros.push('produto');
     else if (prods.indexOf('empresa_completa') >= 0 && prods.indexOf('secretaria_ia') < 0 && prods.indexOf('vendedor_ia') < 0) erros.push('pacote');
-    if (!blocoPag.hidden && !valor('forma_pagamento')) erros.push('pagamento');
     if (!valor('empresa')) erros.push('empresa');
     if (!seg || (seg === 'Outro' && !segOutro)) erros.push('segmento');
     if (!valor('cidade')) erros.push('cidade');
@@ -462,23 +456,14 @@
     /* multipart/form-data: pedido simples, sem preflight */
     fetch(WEBHOOK, { method: 'POST', body: fd })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return { ok: true }; }); })
-      .then(function (j) { if (j && j.ok === false) throw new Error('recusado'); sucesso(prods, j); })
+      .then(function (j) { if (j && j.ok === false) throw new Error('recusado'); sucesso(); })
       .catch(function () {
         btn.disabled = false;
         status.innerHTML = 'Não deu para enviar agora. Tente de novo em instantes ou fale com a gente pelo <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a>.';
       });
   });
 
-  var MSG_CARTAO = 'Você recebe no\u00a0WhatsApp o\u00a0link de\u00a0pagamento e\u00a0o\u00a0próximo\u00a0passo.';
-  var MSG_ENTRADA = 'Você recebe no\u00a0WhatsApp o\u00a0link da\u00a0entrada e\u00a0o\u00a0próximo\u00a0passo.';
-  var MSG_SO_IA = 'Em\u00a0até 1\u00a0dia útil você recebe no\u00a0WhatsApp o\u00a0próximo passo. Você testa por 15\u00a0dias e\u00a0só paga se\u00a0gostar.';
-  function sucesso(prods, j) {
-    var entrada = prods.some(function (x) { return COM_ENTRADA.indexOf(x) >= 0; });
-    var cartao = valor('forma_pagamento') === 'cartao';
-    document.getElementById('ct-ok-msg').textContent = !entrada ? MSG_SO_IA : (cartao ? MSG_CARTAO : MSG_ENTRADA);
-    var link = j && typeof j.link_entrada === 'string' && /^https:\/\//.test(j.link_entrada) ? j.link_entrada : '';
-    var bt = document.getElementById('ct-entrada');
-    if (entrada && link) { bt.href = link; bt.hidden = false; if (cartao) bt.textContent = 'Pagar'; }
+  function sucesso() {
     f.hidden = true;
     document.querySelector('.ag-sub').hidden = true;
     var ok = document.getElementById('ct-ok');
