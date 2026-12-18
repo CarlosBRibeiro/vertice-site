@@ -568,5 +568,4 @@ legend.ag-q{margin-bottom:12px;float:none}
 .extras-nota{margin:16px 0 0;max-width:72ch;font-size:14px}
 .prod input[type="radio"]+span::before{border-radius:50%}
 .rodape-id .ri{display:block}
-@media(max-width:600px){.rodape-id .ri-sep{display:none}.rodape-id .ri-nome{display:block}}
 .termos-versao{margin-top:32px;font-size:14px;color:var(--muted-c)}
