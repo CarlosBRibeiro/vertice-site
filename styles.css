@@ -484,3 +484,20 @@ legend.ag-q{margin-bottom:12px;float:none}
 @media(max-width:599px){.hero .cta-row .btn,.precos-cta .btn{width:100%;justify-content:center}}
 .hero h1{font-size:clamp(2.5rem,6.6vw,4.9rem);max-width:15ch;line-height:1.02}
 .hero h1 .nw{white-space:nowrap}
+/* Pacotes novos (Carlos 18/12, "4a 5a 6a"): Me Acha no Google e Empresa Completa */
+@media(min-width:800px) and (max-width:1099px){.extra-google{grid-column:1/-1}}
+@media(min-width:1100px){.extras{grid-template-columns:repeat(3,1fr)}}
+.pacote{margin-top:16px;background:var(--preto);color:var(--claro);border-radius:var(--r);padding:32px 28px;display:grid;gap:24px}
+@media(min-width:800px){.pacote{grid-template-columns:1.1fr 1fr;padding:40px 44px;gap:44px;align-items:center}}
+.pacote h3{font-size:clamp(1.7rem,3vw,2.2rem);letter-spacing:-.02em;color:var(--branco)}
+.pacote .plano-para{color:var(--limao)}
+.pacote-lead{margin-top:10px;font-size:1.05rem;max-width:36ch;color:var(--claro)}
+.pacote .preco{margin-top:18px;color:var(--limao)}
+.pacote h3{margin-top:6px}
+.pacote-sub{font-size:1rem;color:var(--claro)}
+.pacote-de{margin-top:6px;font-size:15px;color:var(--claro);opacity:.8}
+.pacote-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pacote-lista li{position:relative;padding-left:26px;color:var(--branco)}
+.pacote-lista li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--limao)}
+.pacote-lista .pacote-cond{padding-left:0;margin-top:6px;font-size:15px;color:var(--claro);opacity:.85}
+.pacote-lista .pacote-cond::before{display:none}
