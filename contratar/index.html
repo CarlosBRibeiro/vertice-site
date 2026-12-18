@@ -169,7 +169,7 @@
 
       <!-- 5. Termos -->
       <div class="ag-campo ct-termos">
-        <label class="ct-check" for="f-aceite"><input id="f-aceite" name="aceite" type="checkbox" value="sim" required><span>Li e&nbsp;concordo com os&nbsp;<a href="../termos/" target="_blank" rel="noopener">Termos de&nbsp;Contratação</a>.</span></label>
+        <label class="ct-check" for="f-aceite"><input id="f-aceite" name="aceite" type="checkbox" value="sim" required><span>Li e&nbsp;concordo com os&nbsp;<a href="../termos/rascunho-2026-12-18/" target="_blank" rel="noopener">Termos de&nbsp;Contratação</a>.</span></label>
         <p class="ct-sem-garantia">Nenhum produto da&nbsp;Vértice garante venda, clientes ou&nbsp;ganhos.</p>
         <p class="ag-erro" id="e-aceite" hidden>Para enviar, marque que leu e&nbsp;concorda com os&nbsp;Termos.</p>
       </div>
@@ -439,6 +439,7 @@
     fd.append('referencias_links', valor('links'));
     fd.append('aceite', 'sim');
     fd.append('termo_versao', TERMO_VERSAO);
+    fd.append('termo_url', location.origin + '/termos/' + TERMO_VERSAO + '/');
     fd.append('aceite_em', new Date().toISOString());
     fd.append('origem', origem);
     fd.append('site_url', valor('site_url'));

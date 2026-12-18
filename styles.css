@@ -565,3 +565,4 @@ legend.ag-q{margin-bottom:12px;float:none}
 .pg-contratar [hidden]{display:none!important}
 .extras-nota{margin:16px 0 0;max-width:72ch;font-size:14px}
 .prod input[type="radio"]+span::before{border-radius:50%}
+.termos-versao{margin-top:32px;font-size:14px;color:var(--muted-c)}
