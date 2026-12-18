@@ -164,7 +164,10 @@
     <div class="ct-ok" id="ct-ok" tabindex="-1" hidden>
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2>Recebemos.</h2>
-      <p>Em&nbsp;até 1&nbsp;dia útil você recebe no&nbsp;WhatsApp o&nbsp;próximo&nbsp;passo.</p>
+      <!-- texto trocado pelo JS: com site, identidade, Google ou Empresa Completa há entrada de 50% (Carlos 18/12, "2a"); só IA, nada antes do teste -->
+      <p id="ct-ok-msg">Em&nbsp;até 1&nbsp;dia útil você recebe no&nbsp;WhatsApp o&nbsp;próximo&nbsp;passo.</p>
+      <!-- link da entrada (Asaas): aparece quando o n8n devolver {"link_entrada":"https://..."} -->
+      <a class="btn btn-primary" id="ct-entrada" href="#" target="_blank" rel="noopener" hidden>Pagar a&nbsp;entrada</a>
       <a class="btn btn-dark" href="../index.html">Voltar ao site</a>
     </div>
   </div>
@@ -405,7 +408,7 @@
     if (audioBlob) fd.append('audio', audioBlob, 'audio.' + (/mp4/.test(audioBlob.type) ? 'm4a' : /ogg/.test(audioBlob.type) ? 'ogg' : 'webm'));
 
     /* robô preencheu o campo escondido: finge que enviou */
-    if (valor('site_url')) { sucesso(); return; }
+    if (valor('site_url')) { sucesso(prods); return; }
     if (!/^https:\/\//.test(WEBHOOK) || !window.fetch) {
       status.innerHTML = 'O envio ainda não está ligado. Fale com a gente pelo <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a>.';
       return;
@@ -415,14 +418,22 @@
     /* multipart/form-data: pedido simples, sem preflight */
     fetch(WEBHOOK, { method: 'POST', body: fd })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return { ok: true }; }); })
-      .then(function (j) { if (j && j.ok === false) throw new Error('recusado'); sucesso(); })
+      .then(function (j) { if (j && j.ok === false) throw new Error('recusado'); sucesso(prods, j); })
       .catch(function () {
         btn.disabled = false;
         status.innerHTML = 'Não deu para enviar agora. Tente de novo em instantes ou fale com a gente pelo <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a>.';
       });
   });
 
-  function sucesso() {
+  var COM_ENTRADA = ['site', 'identidade_visual', 'me_acha_no_google', 'empresa_completa'];
+  var MSG_ENTRADA = 'Você recebe no\u00a0WhatsApp o\u00a0link da\u00a0entrada e\u00a0o\u00a0próximo\u00a0passo.';
+  var MSG_SO_IA = 'Em\u00a0até 1\u00a0dia útil você recebe no\u00a0WhatsApp o\u00a0próximo passo. Você testa por 15\u00a0dias e\u00a0só paga se\u00a0gostar.';
+  function sucesso(prods, j) {
+    var entrada = prods.some(function (x) { return COM_ENTRADA.indexOf(x) >= 0; });
+    document.getElementById('ct-ok-msg').textContent = entrada ? MSG_ENTRADA : MSG_SO_IA;
+    var link = j && typeof j.link_entrada === 'string' && /^https:\/\//.test(j.link_entrada) ? j.link_entrada : '';
+    var bt = document.getElementById('ct-entrada');
+    if (entrada && link) { bt.href = link; bt.hidden = false; }
     f.hidden = true;
     document.querySelector('.ag-sub').hidden = true;
     var ok = document.getElementById('ct-ok');
