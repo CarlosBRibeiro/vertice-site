@@ -379,18 +379,24 @@
     if (total > MAX_TOTAL_MB * 1048576) { status.textContent = 'Os anexos passam de ' + MAX_TOTAL_MB + ' MB no total. Tire algum arquivo e envie de novo.'; return; }
 
     var fd = new FormData();
-    fd.append('produtos', prods.join(','));
+    /* nomes de campo do VRT-9 (n8n, frente Atendimento): produto = o principal, plano_ia = a IA, produtos = tudo o que foi marcado */
+    var slug = function (x) { return x.replace(/_/g, '-'); };
+    var ias = prods.filter(function (x) { return /_ia$/.test(x); });
+    var outros = ['empresa_completa', 'site', 'identidade_visual', 'me_acha_no_google'].filter(function (x) { return prods.indexOf(x) >= 0; });
+    fd.append('produto', slug(outros[0] || ias[0]));
+    fd.append('plano_ia', ias.length ? slug(ias[0]) : '');
+    fd.append('produtos', prods.map(slug).join(','));
     fd.append('empresa', valor('empresa'));
-    fd.append('segmento', seg === 'Outro' ? ('Outro: ' + segOutro).slice(0, 80) : seg);
+    fd.append('ramo', seg === 'Outro' ? ('Outro: ' + segOutro).slice(0, 80) : seg);
     fd.append('cidade', valor('cidade'));
-    fd.append('nome', valor('nome'));
+    fd.append('nome_contato', valor('nome'));
     fd.append('whatsapp', fone);
     fd.append('email', valor('email').toLowerCase());
     fd.append('instagram', valor('instagram'));
     fd.append('site_atual', valor('site_atual'));
     fd.append('descricao', valor('descricao'));
-    fd.append('links', valor('links'));
-    fd.append('aceite_termos', 'sim');
+    fd.append('referencias_links', valor('links'));
+    fd.append('aceite', 'sim');
     fd.append('termo_versao', TERMO_VERSAO);
     fd.append('aceite_em', new Date().toISOString());
     fd.append('origem', origem);
