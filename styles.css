@@ -455,9 +455,13 @@ legend.ag-q{margin-bottom:12px;float:none}
 @media(max-width:979px){.v-canto{display:none}}
 @media(max-width:1299px){.footer{padding-bottom:36px}.footer .copy{padding-right:84px}}
 /* ---------- 13/12 19h15 (pedido do Carlos): "Agendar uma conversa" vira botão de contorno ao lado do principal, do mesmo tamanho; V da chamada final alinhado ao bloco ---------- */
-.cta-agenda-btn{display:contents}
-.cta-row:has(.cta-agenda-btn){display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
-@media(max-width:599px){.cta-row:has(.cta-agenda-btn){display:grid;grid-auto-flow:row;width:100%}}
+/* Carlos 18/12 ("6b"): agenda como link pequeno de texto logo abaixo do botão principal */
+.cta-row:has(.cta-agenda-btn){flex-direction:column;align-items:flex-start;gap:14px}
+.cta-agenda-btn{display:block}
+.cta-agenda-link{display:inline-flex;align-items:center;gap:6px;font:500 1rem/1.3 var(--body);color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;opacity:.85;padding:4px 0}
+.cta-agenda-link:hover{opacity:1}
+.cta-agenda-link svg{width:16px;height:16px;flex:none}
+@media(max-width:599px){.cta-row:has(.cta-agenda-btn){align-items:stretch;width:100%}.cta-row:has(.cta-agenda-btn) .btn{width:100%;justify-content:center}.cta-agenda-btn{text-align:center}}
 .precos-agenda{margin-top:32px}
 .final .v-canto{right:calc((100% - min(100%,var(--max)))/2 + 32px);bottom:calc(var(--sec) + 6px)}
 /* ---------- 13/12 19h25-19h40 (pedidos do Carlos): hero equilibrado (texto no meio da coluna do celular, respiro abaixo do menu); celular do assistente no meio de todo o bloco de texto ---------- */
