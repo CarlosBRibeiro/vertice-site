@@ -281,6 +281,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .legal h2{font-size:1.5rem;margin:40px 0 12px}
 .legal p,.legal li{color:var(--muted-p);margin-bottom:12px}
 .legal ul{list-style:disc;padding-left:22px}
+.legal h3{font-size:1.15rem;letter-spacing:-.02em;line-height:1.2;margin:28px 0 10px}
+.legal .termos-aviso{border-left:3px solid var(--limao);padding-left:14px}
 .legal a{color:var(--limao)}
 
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
